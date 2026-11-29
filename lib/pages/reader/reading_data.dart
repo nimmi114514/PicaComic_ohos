@@ -54,6 +54,7 @@ abstract class ReadingData {
       downloadedEps =
           (await DownloadManager().getComicOrNull(downloadId))!.downloadedEps;
     }
+    late final Res<List<String>> result;
     if (downloaded && checkEpDownloaded(ep)) {
       int length;
       if (hasEp) {
@@ -61,10 +62,13 @@ abstract class ReadingData {
       } else {
         length = await DownloadManager().getComicLength(downloadId);
       }
-      return Res(List.filled(length, ""));
+      result = Res(List.filled(length, ""));
+      final eid = hasEp ? eps?.keys.elementAtOrNull(ep - 1) ?? '0' : '0';
+      TranslationStore().recordChapterPageCount(sourceKey, id, eid, length);
     } else {
-      return await loadEpNetwork(ep);
+      result = await loadEpNetwork(ep);
     }
+    return result;
   }
 
   /// Load image from local or network
@@ -99,6 +103,8 @@ abstract class ReadingData {
         config,
         ImageTranslationService.instance
             .isTranslated(translationKey, config.mode),
+        translationRevision:
+            ImageTranslationService.instance.revisionOf(translationKey),
         comicTitle: title,
         comicCover: historyCover,
         chapterTitle:
@@ -464,12 +470,20 @@ class CustomReadingData extends ReadingData {
     this._chapters, {
     this.historySubTitle = '',
     this.historyCover = '',
-  });
+    String? sourceKey,
+    String? downloadId,
+  })  : _sourceKey = sourceKey ?? source?.key ?? '',
+        _downloadId = downloadId;
 
   final ComicSource? source;
 
+  final String _sourceKey;
+
+  final String? _downloadId;
+
   @override
-  String get downloadId => DownloadManager().generateId(sourceKey, id);
+  String get downloadId =>
+      _downloadId ?? DownloadManager().generateId(sourceKey, id);
 
   final ComicChapters? _chapters;
 
@@ -513,7 +527,7 @@ class CustomReadingData extends ReadingData {
   }
 
   @override
-  String get sourceKey => source?.key ?? "";
+  String get sourceKey => _sourceKey;
 
   @override
   ComicType get type => ComicType.other;

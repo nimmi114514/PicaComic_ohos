@@ -135,6 +135,13 @@ class Appdata {
     "0", //103 液态玻璃底部导航栏
     "0", //104 下载漫画时保存普通评论
     "0", //105 使用 Codeberg 代替 GitHub
+    "0", //106 忽略证书错误
+    "0", //107 阅读器图像增强
+    "0.5", //108 阅读器锐化强度
+    "0.0", //109 阅读器清晰度
+    "0.0", //110 阅读器对比度
+    "0.0", //111 阅读器色彩鲜艳度
+    "0", //112 记录所有网络请求日志
   ];
 
   /// 隐式数据, 用于存储一些不需要用户设置的数据, 此数据通常为某些组件的状态, 此设置不应当被同步
@@ -303,8 +310,7 @@ class Appdata {
       try {
         var externalDirectory = await getExternalStorageDirectory();
         if (externalDirectory != null) {
-          var file =
-              File("${externalDirectory.path}/lastComicSourceCheck.txt");
+          var file = File("${externalDirectory.path}/lastComicSourceCheck.txt");
           if (await file.exists()) {
             var content = await file.readAsString();
             return int.tryParse(content);
@@ -326,8 +332,7 @@ class Appdata {
       try {
         var externalDirectory = await getExternalStorageDirectory();
         if (externalDirectory != null) {
-          var file =
-              File("${externalDirectory.path}/lastComicSourceCheck.txt");
+          var file = File("${externalDirectory.path}/lastComicSourceCheck.txt");
           if (!await file.exists()) {
             await file.create();
           }
@@ -439,8 +444,8 @@ class Appdata {
   }
 
   Future<void> readImplicitData() async {
-    translationImplicitData = await _readTranslationMap(
-        'image_translation_implicit_data.json');
+    translationImplicitData =
+        await _readTranslationMap('image_translation_implicit_data.json');
     if (Platform.isAndroid) {
       try {
         var externalDirectory = await getExternalStorageDirectory();

@@ -25,4 +25,10 @@ void main() {
     expect(needUpdate('5.1.1+46322', 'v5.1.1'), isFalse);
     expect(needUpdate('5.1.1+46322', 'v5.1.0'), isFalse);
   });
+
+  test('needUpdate handles the OHOS 5.1.3 release', () {
+    expect(needUpdate('5.1.1+46322', 'v5.1.3'), isTrue);
+    expect(needUpdate('5.1.3+46323', 'v5.1.3'), isFalse);
+    expect(needUpdate('5.1.3+46323', 'v5.1.2'), isFalse);
+  });
 }

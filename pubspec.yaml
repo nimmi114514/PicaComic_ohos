@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 5.1.1+46322
+version: 5.1.3+46323
 environment:
   sdk: '>=3.3.0'
 
@@ -45,6 +45,7 @@ dependencies:
       ref: a1255d1
   url_launcher: ^6.1.8
   path_provider: ^2.0.12
+  path: any
   file_selector: ^1.0.1
   file_picker_ohos:
     git:
@@ -180,6 +181,10 @@ flutter:
     - assets/init.js
     - assets/tags_tw.json
     - assets/opencc.txt
+    - doc/guide.zh.md
+    - doc/guide.en.md
+  shaders:
+    - shaders/image_enhance.frag
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
 
